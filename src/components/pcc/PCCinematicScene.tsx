@@ -74,11 +74,10 @@ function buildBottle(scene: THREE.Scene) {
   bottle.add(meniscus);
 
   const label = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.429, 0.429, 0.88, 96, 1, true),
+    new THREE.CylinderGeometry(0.429, 0.429, 0.88, 96, 1, true, -Math.PI, Math.PI * 2),
     new THREE.MeshStandardMaterial({ map: makeLabelTexture(), roughness: 0.42, metalness: 0.04, side: THREE.DoubleSide })
   );
   label.position.y = 1.48;
-  label.rotation.y = Math.PI;
   bottle.add(label);
 
   const cap = new THREE.Mesh(
@@ -200,13 +199,11 @@ export function PCCinematicScene() {
     const dustGeometry = new THREE.BufferGeometry();
     const dustCount = 460;
     const dustPositions = new Float32Array(dustCount * 3);
-    const dustSizes = new Float32Array(dustCount);
-    for (let i = 0; i < dustCount; i++) {
+      for (let i = 0; i < dustCount; i++) {
       dustPositions[i * 3] = (Math.random() - 0.5) * 13;
       dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 7;
       dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 5 - 1.5;
-      dustSizes[i] = Math.random();
-    }
+      }
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({
       color: 0xa7e9dc, size: 0.018, transparent: true, opacity: 0.5, sizeAttenuation: true,
